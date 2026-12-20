@@ -48,8 +48,9 @@ ROOM_TTL_MINUTES=10
 
 **client/.env** (optional):
 ```env
-VITE_API_URL=http://localhost:3001
+VITE_API_URL=
 ```
+Leave this blank to use Vite's `/api` proxy in local/LAN development. If the frontend and backend are deployed separately, set it to the backend origin (for example, `https://api.example.com`) and set the backend's `CLIENT_URL` to the frontend origin, then rebuild/redeploy the client.
 
 ### 3. Run Development
 

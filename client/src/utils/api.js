@@ -1,4 +1,5 @@
-const API_BASE = '/api/rooms';
+const apiOrigin = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const API_BASE = `${apiOrigin}/api/rooms`;
 
 async function request(endpoint, options = {}) {
   const res = await fetch(`${API_BASE}${endpoint}`, {
@@ -7,7 +8,10 @@ async function request(endpoint, options = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.error || `Request failed with status ${res.status}`);
+    const fallbackMessage = res.status === 404
+      ? 'API route not found. Check VITE_API_URL and ensure the backend is running.'
+      : `Request failed with status ${res.status}`;
+    throw new Error(data.error || fallbackMessage);
   }
   return data;
 }
