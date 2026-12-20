@@ -118,7 +118,11 @@ export default function VideoGrid({ participants, localParticipant }) {
             aria-label={isSelfView ? 'Your camera preview. Drag to move.' : undefined}
           >
             {hasVideo ? (
-              <ParticipantVideo track={videoTrack} isLocal={isLocal} />
+              <ParticipantVideo
+                track={videoTrack}
+                isLocal={isLocal}
+                isMain={isTwoParticipantCall && !isLocal}
+              />
             ) : (
               <div className="video-placeholder">
                 <div className="participant-avatar">
@@ -152,7 +156,7 @@ export default function VideoGrid({ participants, localParticipant }) {
   );
 }
 
-function ParticipantVideo({ track, isLocal }) {
+function ParticipantVideo({ track, isLocal, isMain }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -166,7 +170,15 @@ function ParticipantVideo({ track, isLocal }) {
     };
   }, [track]);
 
-  return <video ref={videoRef} autoPlay playsInline muted={isLocal} style={styles.video} />;
+  return (
+    <video
+      ref={videoRef}
+      autoPlay
+      playsInline
+      muted={isLocal}
+      style={{ ...styles.video, objectFit: isMain ? 'contain' : 'cover' }}
+    />
+  );
 }
 
 function ParticipantAudio({ track }) {
@@ -188,7 +200,6 @@ function ParticipantAudio({ track }) {
 const styles = {
   video: {
     width: '100%',
-    height: '100%',
-    objectFit: 'cover'
+    height: '100%'
   }
 };
