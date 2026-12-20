@@ -136,6 +136,10 @@ body {
   border-color: var(--accent);
 }
 
+.video-tile video {
+  object-fit: cover;
+}
+
 .video-grid-two-participant {
   position: relative;
   display: block;
@@ -179,6 +183,12 @@ body {
 .video-grid-two-participant .video-tile-self-view .participant-name-overlay {
   padding: 13px 6px 5px;
   font-size: 0.68rem;
+}
+
+@media (min-width: 768px) {
+  .video-grid-two-participant .video-tile-main video {
+    object-fit: contain;
+  }
 }
 
 .remote-audio {

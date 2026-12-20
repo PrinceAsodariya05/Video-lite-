@@ -121,7 +121,6 @@ export default function VideoGrid({ participants, localParticipant }) {
               <ParticipantVideo
                 track={videoTrack}
                 isLocal={isLocal}
-                isMain={isTwoParticipantCall && !isLocal}
               />
             ) : (
               <div className="video-placeholder">
@@ -156,7 +155,7 @@ export default function VideoGrid({ participants, localParticipant }) {
   );
 }
 
-function ParticipantVideo({ track, isLocal, isMain }) {
+function ParticipantVideo({ track, isLocal }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -176,7 +175,7 @@ function ParticipantVideo({ track, isLocal, isMain }) {
       autoPlay
       playsInline
       muted={isLocal}
-      style={{ ...styles.video, objectFit: isMain ? 'contain' : 'cover' }}
+      style={styles.video}
     />
   );
 }
